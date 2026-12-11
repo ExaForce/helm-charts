@@ -1,6 +1,6 @@
 # exabot-k8s
 
-![Version: 0.0.10](https://img.shields.io/badge/Version-0.0.10-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.0.6](https://img.shields.io/badge/AppVersion-0.0.6-informational?style=flat-square)
+![Version: 0.0.11](https://img.shields.io/badge/Version-0.0.11-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.0.6](https://img.shields.io/badge/AppVersion-0.0.6-informational?style=flat-square)
 
 A Helm chart for exaforce exabot-k8s
 
@@ -42,12 +42,15 @@ _See [helm uninstall](https://helm.sh/docs/helm/helm_uninstall/) for command doc
 |-----|------|---------|-------------|
 | exabotK8s.affinity | object | `{}` | Affinity rules for scheduling the pod. |
 | exabotK8s.cpu.request | string | `"50m"` |  |
+| exabotK8s.env.awsRegion | string | `""` | The AWS region of the queue, used in aks mode. Empty means the region in queueUrl. |
 | exabotK8s.env.configBucketId | string | `""` | The S3 bucket where exabot will read it's configuration |
 | exabotK8s.env.queueUrl | string | `""` | The SQS URL exabot will publis messages to |
 | exabotK8s.memory.limit | string | `"500Mi"` |  |
 | exabotK8s.memory.request | string | `"250Mi"` |  |
 | exabotK8s.nodeSelector | object | `{"kubernetes.io/os":"linux"}` | Node selectors to schedule the pod to nodes with labels. |
+| exabotK8s.provider | string | `"eks"` | The cluster's provider, eks or aks. In aks mode the chart mounts a projected token and sets the AWS web identity variables, which the pod identity webhook sets on EKS. |
 | exabotK8s.serviceAccount.roleArn | string | `""` | The ARN of the role that the service account will assume to access AWS resources |
+| exabotK8s.serviceAccount.tokenExpirationSeconds | int | `86400` | The lifetime of the projected token in aks mode. |
 | exabotK8s.tolerations | object | `{}` | Tolerations to allow the pod to be scheduled to nodes with taints. |
 | image.name | string | `"exabot-k8s"` |  |
 | image.pullPolicy | string | `"Always"` |  |
