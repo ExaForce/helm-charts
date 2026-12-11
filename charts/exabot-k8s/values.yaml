@@ -10,14 +10,20 @@ image:
   tag: "0.0.6"
 
 exabotK8s:
+  # exabotK8s.provider -- The cluster's provider, eks or aks. In aks mode the chart mounts a projected token and sets the AWS web identity variables, which the pod identity webhook sets on EKS.
+  provider: eks
   env:
     # exabotK8s.env.queueUrl -- The SQS URL exabot will publis messages to
     queueUrl: ""
     # exabotK8s.env.configBucketId -- The S3 bucket where exabot will read it's configuration
     configBucketId: ""
+    # exabotK8s.env.awsRegion -- The AWS region of the queue, used in aks mode. Empty means the region in queueUrl.
+    awsRegion: ""
   serviceAccount:
     # exabotK8s.serviceAccount.roleArn -- The ARN of the role that the service account will assume to access AWS resources
     roleArn: ""
+    # exabotK8s.serviceAccount.tokenExpirationSeconds -- The lifetime of the projected token in aks mode.
+    tokenExpirationSeconds: 86400
   # exabotK8s.nodeSelector -- Node selectors to schedule the pod to nodes with labels.
   nodeSelector:
     kubernetes.io/os: linux
