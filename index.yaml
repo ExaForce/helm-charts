@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   exabot-k8s:
   - apiVersion: v2
+    appVersion: 0.0.8
+    created: "2026-12-16T03:00:02.370524461Z"
+    description: A Helm chart for exaforce exabot-k8s
+    digest: 928f075aadc828b1f1eda90f2bec9b3c5d485c5de2007c0e674317a908bb87d4
+    name: exabot-k8s
+    type: application
+    urls:
+    - https://github.com/ExaForce/helm-charts/releases/download/exabot-k8s-0.0.12/exabot-k8s-0.0.12.tgz
+    version: 0.0.12
+  - apiVersion: v2
     appVersion: 0.0.7
     created: "2026-12-12T13:23:09.947770892Z"
     description: A Helm chart for exaforce exabot-k8s
@@ -91,4 +101,4 @@ entries:
     urls:
     - https://github.com/ExaForce/helm-charts/releases/download/exabot-k8s-0.0.3/exabot-k8s-0.0.3.tgz
     version: 0.0.3
-generated: "2026-12-12T13:23:09.947804693Z"
+generated: "2026-12-16T03:00:02.370575107Z"
