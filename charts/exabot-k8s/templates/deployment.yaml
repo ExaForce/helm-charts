@@ -1,5 +1,6 @@
 {{- $queueUrl := .Values.exabotK8s.env.queueUrl | required ".Values.exabotK8s.env.queueUrl is required." -}}
 {{- $configBucketId := .Values.exabotK8s.env.configBucketId | required ".Values.exabotK8s.env.configBucketId is required." -}}
+{{- $provider := include "exabot-k8s.provider" . -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -53,6 +54,30 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.name
+        - name: EXAFORCE_K8S_PROVIDER
+          value: {{ $provider }}
+        {{- if eq $provider "aks" }}
+        - name: AWS_ROLE_ARN
+          value: {{ .Values.exabotK8s.serviceAccount.roleArn | quote }}
+        - name: AWS_WEB_IDENTITY_TOKEN_FILE
+          value: /var/run/secrets/exaforce/aws/token
+        - name: AWS_REGION
+          value: {{ include "exabot-k8s.awsRegion" . | quote }}
+        - name: AWS_STS_REGIONAL_ENDPOINTS
+          value: regional
+        volumeMounts:
+        - name: aws-token
+          mountPath: /var/run/secrets/exaforce/aws
+          readOnly: true
+      volumes:
+      - name: aws-token
+        projected:
+          sources:
+          - serviceAccountToken:
+              audience: sts.amazonaws.com
+              expirationSeconds: {{ .Values.exabotK8s.serviceAccount.tokenExpirationSeconds }}
+              path: token
+        {{- end }}
       {{- with .Values.exabotK8s.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
