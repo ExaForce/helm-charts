@@ -1,6 +1,6 @@
 # exabot-k8s
 
-![Version: 0.0.12](https://img.shields.io/badge/Version-0.0.12-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.0.8](https://img.shields.io/badge/AppVersion-0.0.8-informational?style=flat-square)
+![Version: 0.0.13](https://img.shields.io/badge/Version-0.0.13-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.0.8](https://img.shields.io/badge/AppVersion-0.0.8-informational?style=flat-square)
 
 A Helm chart for exaforce exabot-k8s
 
@@ -44,7 +44,7 @@ _See [helm uninstall](https://helm.sh/docs/helm/helm_uninstall/) for command doc
 | exabotK8s.cpu.request | string | `"50m"` |  |
 | exabotK8s.env.configBucketId | string | `""` | The S3 bucket where exabot will read it's configuration |
 | exabotK8s.env.queueUrl | string | `""` | The SQS URL exabot will publis messages to |
-| exabotK8s.memory.limit | string | `"500Mi"` |  |
+| exabotK8s.memory.limit | string | `"1Gi"` |  |
 | exabotK8s.memory.request | string | `"250Mi"` |  |
 | exabotK8s.nodeSelector | object | `{"kubernetes.io/os":"linux"}` | Node selectors to schedule the pod to nodes with labels. |
 | exabotK8s.serviceAccount.roleArn | string | `""` | The ARN of the role that the service account will assume to access AWS resources |

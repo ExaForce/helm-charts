@@ -26,7 +26,7 @@ exabotK8s:
   # exabotK8s.tolerations -- Tolerations to allow the pod to be scheduled to nodes with taints.
   tolerations: {}
   memory:
-    limit: "500Mi"
+    limit: "1Gi"
     request: "250Mi"
   cpu:
     request: "50m"
